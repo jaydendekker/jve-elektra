@@ -1,0 +1,15 @@
+# Netlify-configuratie voor de statische Astro-site.
+# Hierdoor herkent Netlify de build automatisch bij het importeren.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Nette caching voor de gehashte assets (afbeeldingen, css, js).
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
