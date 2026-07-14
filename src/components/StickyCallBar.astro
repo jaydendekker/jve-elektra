@@ -1,0 +1,71 @@
+---
+// Mobiele sticky bottom-bar met 'Bellen' en 'WhatsApp'.
+// Verdwijnt zodra het contactformulier (element met [data-hide-callbar]) in beeld komt.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<div class="callbar" data-callbar aria-label="Snel contact">
+  <a class="callbar__btn callbar__btn--call" href={site.telefoonHref}>
+    <Icon name="phone" size={20} /> Bellen
+  </a>
+  <a class="callbar__btn callbar__btn--wa" href={site.whatsappHref} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={20} /> WhatsApp
+  </a>
+</div>
+
+<style>
+  .callbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    display: none;
+    gap: .6rem;
+    padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--navy-950) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--navy-700);
+    transform: translateY(0);
+    transition: transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .callbar.is-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
+  .callbar__btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-weight: 600;
+    padding: .95em 1em;
+    border-radius: var(--radius-s);
+    color: #fff;
+  }
+  .callbar__btn--call { background: var(--blauw); }
+  .callbar__btn--wa { background: #16233A; border: 1.5px solid var(--navy-700); color: var(--tekst-licht); }
+  .callbar__btn--wa svg { color: #4bd06a; }
+
+  @media (max-width: 760px) {
+    .callbar { display: flex; }
+  }
+</style>
+
+<script>
+  function initCallbar() {
+    const bar = document.querySelector<HTMLElement>('[data-callbar]');
+    const hideAnchor = document.querySelector('[data-hide-callbar]');
+    if (!bar || !hideAnchor) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) bar.classList.toggle('is-hidden', e.isIntersecting);
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    io.observe(hideAnchor);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCallbar, { once: true });
+  } else {
+    initCallbar();
+  }
+</script>

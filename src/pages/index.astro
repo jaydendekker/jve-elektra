@@ -1,0 +1,531 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { site } from '../data/site';
+import { diensten } from '../data/diensten';
+import { uitgelichteProjecten } from '../data/projecten';
+import { projectImages } from '../data/images';
+
+const heroImg = projectImages['kabelgoten-utiliteit'];
+
+const vertrouwen = [
+  'Eén vast aanspreekpunt',
+  'Duidelijke offerte vooraf',
+  'Volgens de geldende normen',
+  'KvK-geregistreerd',
+];
+
+const stappen = [
+  { n: '01', t: 'Contact & intake', d: 'Bel, app of mail. U krijgt snel reactie en we bespreken wat er speelt.' },
+  { n: '02', t: 'Advies & offerte', d: 'Een heldere prijs vooraf, zonder verrassingen achteraf.' },
+  { n: '03', t: 'Uitvoering', d: 'Netjes gewerkt, afspraken nagekomen en de werkplek schoon achtergelaten.' },
+  { n: '04', t: 'Oplevering & nazorg', d: 'Alles getest en uitgelegd, zodat u weet hoe uw installatie werkt.' },
+];
+
+const faq = [
+  {
+    q: 'In welke regio werkt u?',
+    a: 'JVE Elektra werkt in IJmuiden en omgeving — denk aan Velsen, Velserbroek, Santpoort, Driehuis, Beverwijk, Heemskerk en Haarlem. Twijfelt u of uw adres binnen het werkgebied valt? Bel of app even, dan hoort u het meteen.',
+  },
+  {
+    q: 'Wat doe ik bij een storing of spoed?',
+    a: 'Bel direct 06 18 33 78 58 — wij zijn dag en nacht bereikbaar bij spoed en storingen. Ligt alleen een aardlekschakelaar of automaat eruit, probeer die dan één keer terug te zetten. Lukt dat niet of ruikt u iets, raak de kast dan niet aan en bel ons.',
+  },
+  {
+    q: 'Krijg ik vooraf een offerte?',
+    a: 'Ja. Na een korte intake — telefonisch of bij u ter plaatse — krijgt u een heldere prijs, zodat u vooraf weet waar u aan toe bent. Prijs op aanvraag, geen verrassingen achteraf.',
+  },
+  {
+    q: 'Kan mijn oude meterkast een inductiekookplaat, laadpaal of zonnepanelen aan?',
+    a: 'Vaak is daarvoor een extra groep of een aangepaste kast nodig. Na een korte inspectie ziet u precies wat er nodig is; we breiden uit of vervangen alleen waar dat echt moet.',
+  },
+  {
+    q: 'Doet u ook kleine klussen?',
+    a: 'Zeker. Van een extra wandcontactdoos of een dimmer tot een haperende groep — ook het kleinere werk pakken we netjes op. Eén vast aanspreekpunt, ook voor een klein karwei.',
+  },
+];
+
+const title = 'JVE Elektra — Elektricien in IJmuiden e.o. | 24/7 bij storing';
+const description =
+  'JVE Elektra is uw elektricien in IJmuiden en omgeving. Groepenkast, storing, verlichting, nieuwbouw en veiligheidscontroles. 24/7 bereikbaar bij spoed. Bel 06 18 33 78 58.';
+---
+
+<Base title={title} description={description}>
+  <!-- 1. HERO ------------------------------------------------------------->
+  <section class="hero theme-dark" data-conduit-node>
+    <div class="hero__bg">
+      <Image
+        src={heroImg}
+        alt="Strak aangelegde kabelgoten en verdeelkast in bedrijfspand"
+        widths={[640, 960, 1400, 1920]}
+        sizes="100vw"
+        format="webp"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="wrap hero__inner">
+      <p class="eyebrow">JVE ELEKTRA — {site.werkgebied.toUpperCase()}</p>
+      <h1 class="hero__title">Elektrotechniek<br />zonder losse eindjes.</h1>
+      <p class="hero__sub lead">
+        Van groepenkast tot maatwerkverlichting: veilig, strak en volgens de norm aangelegd.
+        Voor woningen, bedrijven en utiliteit.
+      </p>
+      <div class="hero__actions cluster">
+        <a class="btn btn--primary btn--lg" href={site.telefoonHref}>
+          <Icon name="phone" size={20} /> Bel {site.telefoonDisplay}
+        </a>
+        <a class="btn btn--ghost btn--lg" href="/projecten/">Bekijk ons werk</a>
+      </div>
+      <p class="hero__badge">
+        <span class="badge"><span class="dot"></span>{site.usp}</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. VERTROUWENSSTROOK ------------------------------------------------->
+  <section class="section theme-light strook" aria-label="Waarom JVE Elektra">
+    <div class="wrap-wide">
+      <ul class="strook__list" role="list">
+        {vertrouwen.map((v) => (
+          <li class="strook__item">
+            <Icon name="check" size={20} />
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. DIENSTEN (asymmetrische hover-lijst) ------------------------------>
+  <section class="section theme-light diensten" data-conduit-node data-diensten>
+    <div class="wrap-wide">
+      <div class="diensten__head section-head">
+        <p class="eyebrow">DIENSTEN</p>
+        <h2 class="h2">Wat wij voor u doen</h2>
+        <p class="lead muted">Zes vakgebieden, één aanspreekpunt. Kies waar u mee zit — u leest per dienst wat we precies doen en wanneer u ons inschakelt.</p>
+      </div>
+
+      <div class="diensten__layout">
+        <ol class="diensten__list" role="list">
+          {diensten.map((d, i) => (
+            <li>
+              <a class="drow" href={`/diensten/${d.slug}/`} data-row={i}>
+                <span class="drow__thumb" aria-hidden="true">
+                  <Image src={projectImages[d.photo]} alt="" widths={[120, 240]} sizes="120px" format="webp" quality={65} loading="lazy" />
+                </span>
+                <span class="drow__body">
+                  <span class="drow__label mono">{d.label}</span>
+                  <span class="drow__title">{d.title}</span>
+                  <span class="drow__line">{d.oneLiner}</span>
+                </span>
+                <span class="drow__arrow" aria-hidden="true"><Icon name="arrow" size={24} /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div class="diensten__media" aria-hidden="true">
+          {diensten.map((d, i) => (
+            <Image
+              src={projectImages[d.photo]}
+              alt=""
+              widths={[500, 800]}
+              sizes="(max-width: 900px) 0px, 42vw"
+              format="webp"
+              quality={72}
+              loading="lazy"
+              class:list={['diensten__reveal', { 'is-active': i === 0 }]}
+              data-reveal={i}
+            />
+          ))}
+          <span class="diensten__media-label mono" data-media-label>{diensten[0].label}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SPOEDSECTIE (statement) ------------------------------------------->
+  <section class="section theme-dark spoed" data-conduit-node>
+    <div class="wrap spoed__inner">
+      <p class="eyebrow">SPOED — 24/7</p>
+      <h2 class="spoed__title">Storing?</h2>
+      <a class="spoed__tel" href={site.telefoonHref}>{site.telefoonDisplay}</a>
+      <p class="spoed__sub lead">Dag en nacht staan wij voor u klaar — 24/7 bij spoed &amp; storingen.</p>
+    </div>
+  </section>
+
+  <!-- 5. RECENTE PROJECTEN ------------------------------------------------->
+  <section class="section theme-light projecten-uit" data-conduit-node>
+    <div class="wrap-wide">
+      <div class="projecten-uit__head">
+        <div class="section-head">
+          <p class="eyebrow">PROJECTEN</p>
+          <h2 class="h2">Werk waarop u ons beoordeelt</h2>
+        </div>
+        <a class="link projecten-uit__all" href="/projecten/">Alle projecten <Icon name="arrow" size={18} /></a>
+      </div>
+
+      <div class="projecten-uit__grid">
+        {uitgelichteProjecten.map((p, i) => (
+          <article class:list={['pcard', { 'pcard--big': i === 0 }]}>
+            <div class="pcard__media media">
+              <Image
+                src={projectImages[p.photo]}
+                alt={p.alt}
+                widths={i === 0 ? [600, 900, 1200] : [400, 700]}
+                sizes={i === 0 ? '(max-width: 820px) 100vw, 60vw' : '(max-width: 820px) 100vw, 30vw'}
+                format="webp"
+                quality={72}
+                loading="lazy"
+              />
+            </div>
+            <div class="pcard__body">
+              <p class="pcard__label mono">{p.label}</p>
+              <h3 class="pcard__title">{p.title}</h3>
+              <p class="pcard__tags mono muted">{p.tags.join(' · ')}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WERKWIJZE --------------------------------------------------------->
+  <section class="section theme-light werkwijze" data-conduit-node>
+    <div class="wrap-wide">
+      <div class="section-head">
+        <p class="eyebrow">WERKWIJZE</p>
+        <h2 class="h2">Van eerste belletje tot nazorg</h2>
+      </div>
+      <ol class="werkwijze__list" role="list">
+        {stappen.map((s) => (
+          <li class="wstap">
+            <span class="wstap__n">{s.n}</span>
+            <h3 class="wstap__t">{s.t}</h3>
+            <p class="wstap__d muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. OVER-TEASER ------------------------------------------------------->
+  <section class="section theme-light over-teaser" data-conduit-node>
+    <div class="wrap-wide over-teaser__inner">
+      <div class="over-teaser__portret">
+        <div class="img-placeholder ratio-4-3">
+          [TODO] portret / foto vakman<br />(bv. /src/assets/over/portret.jpg)
+        </div>
+      </div>
+      <div class="over-teaser__text">
+        <p class="eyebrow">DE VAKMAN ZELF</p>
+        <h2 class="h2">Geen callcenter. De man die het werk doet.</h2>
+        <p class="lead">
+          Bij JVE Elektra krijgt u geen callcenter, geen planner en geen wisselende monteurs.
+          U schakelt rechtstreeks met de vakman die het werk zelf uitvoert — korte lijnen,
+          duidelijke afspraken en een scherpe prijs zonder overhead.
+        </p>
+        <p><a class="link" href="/over/">Meer over JVE Elektra <Icon name="arrow" size={18} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ --------------------------------------------------------------->
+  <section class="section theme-light home-faq" data-conduit-node>
+    <div class="wrap home-faq__inner">
+      <div class="section-head">
+        <p class="eyebrow">VEELGESTELDE VRAGEN</p>
+        <h2 class="h2">Goed om te weten</h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <!-- 9. CONTACT-CTA (footer volgt uit de layout) -------------------------->
+  <CtaBlock />
+</Base>
+
+<style>
+  /* ---- Hero ------------------------------------------------------------ */
+  .hero {
+    position: relative;
+    min-height: min(92svh, 820px);
+    display: flex;
+    align-items: flex-end;
+    padding-top: clamp(6rem, 12vh, 10rem);
+    padding-bottom: clamp(3rem, 8vh, 6rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; }
+  .hero__img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(6,11,22,.92) 0%, rgba(6,11,22,.72) 34%, rgba(6,11,22,.30) 66%, rgba(6,11,22,.08) 100%),
+      linear-gradient(180deg, rgba(6,11,22,.55) 0%, rgba(6,11,22,.05) 26%, rgba(6,11,22,.10) 52%, rgba(6,11,22,.88) 100%);
+  }
+  .hero__inner { position: relative; }
+  .hero__title {
+    font-size: var(--step-4);
+    font-weight: 700;
+    margin-top: 1rem;
+    color: var(--wit);
+    max-width: 16ch;
+  }
+  .hero__sub { margin-top: 1.25rem; max-width: 52ch; color: var(--tekst-licht); }
+  .hero__actions { margin-top: 2rem; }
+  .hero__badge { margin-top: 1.75rem; }
+
+  /* ---- Vertrouwensstrook ---------------------------------------------- */
+  .strook { padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .strook__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem 1.5rem;
+  }
+  .strook__item {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: .01em;
+    color: var(--tekst-donker);
+  }
+  .strook__item svg { color: var(--blauw-ink); flex: none; }
+  .strook__item + .strook__item { position: relative; }
+  @media (max-width: 820px) {
+    .strook__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) {
+    .strook__list { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Diensten -------------------------------------------------------- */
+  .diensten__head { margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .diensten__head .lead { margin-top: .9rem; }
+  .diensten__layout {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+  .diensten__list { counter-reset: none; }
+  .drow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(1.1rem, .8rem + 1vw, 1.6rem) 0;
+    border-top: 1px solid var(--line);
+    transition: padding-left .3s var(--ease);
+  }
+  .diensten__list li:last-child .drow { border-bottom: 1px solid var(--line); }
+  .drow__thumb { display: none; }
+  .drow__body { display: grid; gap: .25rem; }
+  .drow__label { font-size: var(--step--1); color: var(--grijs-donker); letter-spacing: .12em; }
+  .drow__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-2);
+    line-height: 1.05;
+    color: var(--heading);
+    letter-spacing: -0.01em;
+    transition: color .2s var(--ease);
+  }
+  .drow__line { color: var(--muted); max-width: 46ch; }
+  .drow__arrow {
+    color: var(--grijs);
+    transition: transform .3s var(--ease), color .2s var(--ease);
+  }
+  .drow:hover, .drow:focus-visible { padding-left: .9rem; outline: none; }
+  .drow:hover .drow__title, .drow:focus-visible .drow__title { color: var(--blauw-ink); }
+  .drow:hover .drow__arrow, .drow:focus-visible .drow__arrow { color: var(--blauw-ink); transform: translateX(5px); }
+  .drow:focus-visible { box-shadow: inset 3px 0 0 var(--blauw); }
+
+  .diensten__media {
+    position: sticky;
+    top: 6rem;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--navy-800);
+    border: 1px solid var(--line);
+  }
+  .diensten__reveal {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity .5s var(--ease), transform .7s var(--ease);
+  }
+  .diensten__reveal.is-active { opacity: 1; transform: scale(1); }
+  .diensten__media::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(6,11,22,.75) 100%);
+    pointer-events: none;
+  }
+  .diensten__media-label {
+    position: absolute;
+    left: 1.1rem; bottom: 1.1rem;
+    z-index: 1;
+    color: var(--wit);
+    font-size: var(--step--1);
+    letter-spacing: .12em;
+    text-shadow: 0 1px 8px rgba(0,0,0,.6);
+  }
+
+  @media (max-width: 900px) {
+    .diensten__layout { grid-template-columns: 1fr; }
+    .diensten__media { display: none; }
+    .drow { grid-template-columns: auto 1fr auto; }
+    .drow__thumb {
+      display: block;
+      width: 68px; height: 68px;
+      border-radius: var(--radius-s);
+      overflow: hidden;
+      flex: none;
+      border: 1px solid var(--line);
+    }
+    .drow__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .drow__title { font-size: var(--step-1); }
+    .drow__line { display: none; }
+  }
+
+  /* ---- Spoed ----------------------------------------------------------- */
+  .spoed {
+    text-align: center;
+    background:
+      radial-gradient(120% 100% at 50% 0%, rgba(45,125,246,.16) 0%, transparent 60%),
+      var(--navy-950);
+  }
+  .spoed__inner { display: grid; justify-items: center; gap: .5rem; }
+  .spoed__title {
+    font-size: var(--step-5);
+    font-weight: 700;
+    color: var(--wit);
+    letter-spacing: -0.03em;
+    line-height: .95;
+  }
+  .spoed__tel {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(2rem, 1rem + 6vw, 5.5rem);
+    color: var(--blauw-glow);
+    letter-spacing: -0.01em;
+    line-height: 1;
+    display: inline-block;
+    transition: transform .2s var(--ease);
+  }
+  .spoed__tel:hover { transform: scale(1.02); }
+  .spoed__sub { margin-top: 1rem; color: var(--tekst-licht); max-width: 46ch; }
+
+  /* ---- Recente projecten ---------------------------------------------- */
+  .projecten-uit__head {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  .projecten-uit__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1rem, .5rem + 1.5vw, 1.75rem);
+  }
+  .pcard { display: flex; flex-direction: column; min-width: 0; }
+  .pcard__media { aspect-ratio: 3 / 2; width: 100%; }
+  .pcard--big { grid-row: span 2; }
+  .pcard--big .pcard__media { aspect-ratio: auto; flex: 1 1 auto; min-height: 340px; }
+  .pcard img { transition: transform .6s var(--ease); }
+  .pcard:hover img { transform: scale(1.04); }
+  .pcard__body { padding-top: .9rem; }
+  .pcard__label { font-size: var(--step--1); color: var(--grijs-donker); letter-spacing: .12em; }
+  .pcard__title { font-size: var(--step-2); margin-top: .2rem; }
+  .pcard__tags { margin-top: .35rem; font-size: var(--step--1); }
+  @media (max-width: 820px) {
+    .projecten-uit__grid { grid-template-columns: 1fr; }
+    .pcard--big { grid-row: auto; }
+    .pcard--big .pcard__media { aspect-ratio: 3 / 2; }
+  }
+
+  /* ---- Werkwijze ------------------------------------------------------- */
+  .werkwijze__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.25rem, .5rem + 2vw, 2.5rem);
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  .wstap { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--blauw); }
+  .wstap__n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--blauw-ink);
+    display: block;
+    line-height: 1;
+    margin-bottom: .6rem;
+    opacity: .85;
+  }
+  .wstap__t { font-size: var(--step-1); }
+  .wstap__d { margin-top: .5rem; font-size: var(--step-0); }
+  @media (max-width: 820px) {
+    .werkwijze__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) {
+    .werkwijze__list { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Over-teaser ----------------------------------------------------- */
+  .over-teaser__inner {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    align-items: center;
+  }
+  .over-teaser__portret .img-placeholder { border-radius: var(--radius); height: 100%; }
+  .over-teaser__text > * + * { margin-top: 1rem; }
+  @media (max-width: 780px) {
+    .over-teaser__inner { grid-template-columns: 1fr; }
+    .over-teaser__portret { max-width: 320px; }
+  }
+
+  /* ---- Home FAQ -------------------------------------------------------- */
+  .home-faq__inner .section-head { margin-bottom: 1.5rem; }
+</style>
+
+<script>
+  // Diensten: foto-reveal rechts wisselt bij hover/focus op een rij.
+  function initDienstenReveal() {
+    const root = document.querySelector('[data-diensten]');
+    if (!root) return;
+    const rows = root.querySelectorAll<HTMLElement>('[data-row]');
+    const reveals = root.querySelectorAll<HTMLElement>('[data-reveal]');
+    const label = root.querySelector<HTMLElement>('[data-media-label]');
+    const labels = Array.from(rows).map((r) => r.querySelector('.drow__label')?.textContent ?? '');
+
+    const activate = (i: number) => {
+      reveals.forEach((el, j) => el.classList.toggle('is-active', i === j));
+      if (label) label.textContent = labels[i];
+    };
+    rows.forEach((row, i) => {
+      row.addEventListener('mouseenter', () => activate(i));
+      row.addEventListener('focus', () => activate(i));
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDienstenReveal, { once: true });
+  } else {
+    initDienstenReveal();
+  }
+</script>

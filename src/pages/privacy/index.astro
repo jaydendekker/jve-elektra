@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+
+const title = 'Privacyverklaring — JVE Elektra';
+const description =
+  'Privacyverklaring van JVE Elektra: welke gegevens we verwerken als u contact opneemt via telefoon, WhatsApp, e-mail of het contactformulier, en welke rechten u heeft.';
+---
+
+<Base title={title} description={description}>
+  <PageHero
+    eyebrow="PRIVACY"
+    title="Privacyverklaring"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
+  />
+
+  <section class="section theme-light">
+    <div class="wrap prose privacy">
+      <p>
+        JVE Elektra hecht waarde aan uw privacy en gaat zorgvuldig om met uw persoonsgegevens.
+        In deze verklaring leest u welke gegevens we verwerken als u contact met ons opneemt,
+        waarom we dat doen en welke rechten u heeft. We verwerken niet meer gegevens dan nodig.
+      </p>
+
+      <h2>Wie is verantwoordelijk</h2>
+      <p>
+        JVE Elektra, gevestigd in {site.werkgebied}, is verantwoordelijk voor de verwerking van
+        persoonsgegevens zoals beschreven in deze verklaring.<br />
+        Telefoon: {site.telefoonDisplay} · E-mail: {site.email} · KvK: {site.kvk}
+      </p>
+
+      <h2>Welke gegevens we verwerken</h2>
+      <p>
+        Als u belt, appt, mailt of het contactformulier invult, verwerken we de gegevens die u
+        zelf aan ons doorgeeft, zoals uw <strong>naam</strong>, <strong>telefoonnummer</strong>,
+        <strong>e-mailadres</strong> en de <strong>inhoud van uw bericht</strong>. Bij het uitvoeren
+        van werk kan daar het adres van de locatie bijkomen.
+      </p>
+
+      <h2>Waarvoor we uw gegevens gebruiken</h2>
+      <ul>
+        <li>Om contact met u op te nemen en uw vraag of aanvraag te beantwoorden.</li>
+        <li>Om een offerte op te stellen en afspraken te maken.</li>
+        <li>Om afgesproken werkzaamheden uit te voeren en na te komen.</li>
+      </ul>
+      <p>
+        De grondslag hiervoor is het uitvoeren van (de voorbereiding op) een overeenkomst en ons
+        gerechtvaardigd belang om op uw contactverzoek te reageren.
+      </p>
+
+      <h2>Bewaartermijn</h2>
+      <p>
+        We bewaren uw gegevens niet langer dan nodig voor bovenstaande doelen.
+        <strong>[TODO: concrete bewaartermijn afstemmen met klant — bijvoorbeeld 2 jaar na laatste
+        contact, of langer waar een wettelijke (fiscale) bewaarplicht geldt.]</strong>
+      </p>
+
+      <h2>Delen met anderen</h2>
+      <p>
+        We verkopen uw gegevens niet en delen ze alleen als dat nodig is voor bovenstaande doelen
+        of wettelijk verplicht is. Het contactformulier wordt verwerkt via een externe dienst die
+        het bericht namens ons doorstuurt.
+        <strong>[TODO: naam formulierverwerker invullen zodra gekozen, bijvoorbeeld Web3Forms of
+        Formspree, en controleren of een verwerkersovereenkomst nodig is.]</strong>
+      </p>
+
+      <h2>Beveiliging</h2>
+      <p>
+        We nemen passende maatregelen om uw gegevens te beschermen tegen verlies of onbevoegde
+        toegang. Deze website wordt via een beveiligde verbinding (https) aangeboden.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Deze website plaatst geen tracking- of marketingcookies.
+        <strong>[TODO: aanpassen als er later statistieken of andere scripts worden toegevoegd.]</strong>
+      </p>
+
+      <h2>Uw rechten</h2>
+      <p>
+        U heeft het recht om uw persoonsgegevens in te zien, te laten corrigeren of te laten
+        verwijderen. Neem daarvoor contact op via {site.email} of {site.telefoonDisplay}.
+        Bent u het niet eens met hoe we met uw gegevens omgaan? Dan kunt u een klacht indienen bij
+        de Autoriteit Persoonsgegevens.
+      </p>
+
+      <h2>Wijzigingen</h2>
+      <p>
+        We kunnen deze privacyverklaring aanpassen. De meest recente versie staat altijd op deze
+        pagina. <strong>[TODO: datum laatst bijgewerkt invullen.]</strong>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacy { max-width: 68ch; }
+  .privacy h2 { font-size: var(--step-2); }
+  .privacy ul { padding-left: 1.2rem; list-style: disc; display: grid; gap: .4rem; }
+  .privacy li { padding-left: .2rem; }
+</style>

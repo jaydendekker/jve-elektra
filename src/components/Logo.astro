@@ -1,0 +1,60 @@
+---
+// JVE-woordmerk: 'JVE' in het display-font met een blauwe bliksem in de V,
+// daaronder gespatieerd 'ELEKTRA' tussen twee streepjes. Kleur via currentColor
+// (wit op donker, donker op licht); de bliksem is altijd --blauw.
+interface Props {
+  class?: string;
+  title?: string;
+}
+const { class: className, title = 'JVE Elektra' } = Astro.props;
+---
+
+<svg
+  class:list={['logo-mark', className]}
+  viewBox="0 0 220 96"
+  role="img"
+  aria-label={title}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <text class="logo-mark__jve" x="110" y="50" text-anchor="middle">JVE</text>
+  <path
+    class="logo-mark__bolt"
+    d="M115.5 9 L101 34 L109.5 34 L104 53 L122 27 L113 27 L119 9 Z"
+  ></path>
+  <line class="logo-mark__dash" x1="34" y1="76.5" x2="70" y2="76.5"></line>
+  <text class="logo-mark__elektra" x="110" y="81" text-anchor="middle">ELEKTRA</text>
+  <line class="logo-mark__dash" x1="150" y1="76.5" x2="186" y2="76.5"></line>
+</svg>
+
+<style>
+  .logo-mark {
+    height: 100%;
+    width: auto;
+    display: block;
+    overflow: visible;
+  }
+  .logo-mark__jve {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 52px;
+    letter-spacing: 1px;
+    fill: currentColor;
+  }
+  .logo-mark__bolt {
+    fill: var(--blauw);
+  }
+  .logo-mark__elektra {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 13.5px;
+    letter-spacing: 6.5px;
+    /* mono spatieert naar rechts; corrigeer optisch terug naar midden */
+    transform: translateX(3px);
+    fill: currentColor;
+  }
+  .logo-mark__dash {
+    stroke: var(--blauw);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+</style>

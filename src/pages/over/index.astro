@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { site } from '../../data/site';
+
+const title = 'Over JVE Elektra — zelfstandig elektricien in IJmuiden e.o.';
+const description =
+  'JVE Elektra is de zelfstandige elektricien in IJmuiden en omgeving. Geen callcenter of wisselende monteurs: u schakelt rechtstreeks met de vakman. Veilig, vakkundig en betrouwbaar.';
+
+const voordelen = [
+  'De man die de offerte maakt, is de man die het werk uitvoert.',
+  'Korte lijnen: u belt of appt rechtstreeks, geen tussenlagen.',
+  'Een scherpe prijs, doordat er geen overhead tussen zit.',
+  'Afspraken worden nagekomen en de werkplek blijft netjes.',
+];
+---
+
+<Base title={title} description={description}>
+  <PageHero
+    eyebrow="OVER JVE ELEKTRA"
+    title="De vakman achter JVE Elektra"
+    intro={`Zelfstandig elektricien in ${site.werkgebied}. Geen callcenter, geen planner, geen wisselende monteurs — u schakelt rechtstreeks met de man die het werk doet.`}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Over' }]}
+  />
+
+  <!-- Verhaal + portret -->
+  <section class="section theme-light">
+    <div class="wrap-wide over">
+      <div class="over__portret">
+        <div class="img-placeholder ratio-4-3">
+          [TODO] portret / foto vakman<br />(bv. /src/assets/over/portret.jpg)
+        </div>
+      </div>
+      <div class="over__text prose">
+        <p class="eyebrow">HET VERHAAL</p>
+        <h2 class="h2">Vakwerk uit de IJmond</h2>
+        <p>
+          JVE Elektra is het eenmansbedrijf van <strong>[TODO: naam eigenaar]</strong>, zelfstandig
+          elektricien in {site.werkgebied}. <strong>[TODO: korte achtergrond — jaren in het vak,
+          waar het vak geleerd/gewerkt, eventuele specialismen. Vul dit samen met de klant in;
+          verzin niets.]</strong>
+        </p>
+        <p>
+          Net ingeschreven bij de KvK, maar met een duidelijke keuze: het werk zelf doen en het
+          goed doen. Van een enkele wandcontactdoos tot de complete installatie van een nieuwbouw —
+          u krijgt steeds dezelfde vakman aan de deur, die weet wat er speelt en het afmaakt zoals
+          afgesproken.
+        </p>
+        <p>
+          Werkt u liever met iemand die u kunt bellen en die zelf langskomt? Dan zit u bij JVE
+          Elektra goed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waarom een zzp'er -->
+  <section class="section theme-light over-zzp">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <p class="eyebrow">WAAROM RECHTSTREEKS</p>
+        <h2 class="h2">Het voordeel van één vakman</h2>
+      </div>
+      <ul class="over-zzp__list" role="list">
+        {voordelen.map((v) => (
+          <li>
+            <span class="over-zzp__icon" aria-hidden="true"><Icon name="check" size={18} /></span>
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kernwaarden — drie alinea's, geen kaartjes -->
+  <section class="section theme-dark over-waarden" data-conduit-node>
+    <div class="wrap-wide">
+      <div class="section-head">
+        <p class="eyebrow">WAAR WIJ VOOR STAAN</p>
+        <h2 class="h2">Veilig · Vakkundig · Betrouwbaar</h2>
+      </div>
+      <div class="over-waarden__cols">
+        <div>
+          <h3 class="over-waarden__h">Veilig</h3>
+          <p>
+            Elektra is onzichtbaar tot het misgaat. Daarom werkt JVE Elektra volgens de geldende
+            normen en test elke aansluiting voordat die in gebruik gaat. Zo weet u zeker dat uw
+            installatie veilig is voor uw gezin, uw personeel en uw pand.
+          </p>
+        </div>
+        <div>
+          <h3 class="over-waarden__h">Vakkundig</h3>
+          <p>
+            Strak leidingwerk, nette groepenkasten en het juiste materiaal op de juiste plek. Het
+            werk wordt met zorg uitgevoerd en overzichtelijk opgeleverd, zodat een volgende
+            aanpassing of uitbreiding altijd eenvoudig blijft.
+          </p>
+        </div>
+        <div>
+          <h3 class="over-waarden__h">Betrouwbaar</h3>
+          <p>
+            Afspraak is afspraak. U krijgt vooraf een heldere prijs, tijdens het werk korte
+            communicatie en na afloop uitleg over wat er is gedaan. En bij een storing staat JVE
+            Elektra dag en nacht voor u klaar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/*
+    TODO — Reviews/ervaringen.
+    De klant is net gestart en heeft nog geen reviews. Zodra die er zijn, hier een
+    ervaringen-sectie plaatsen (echte quotes, met naam + plaats). Niets verzinnen.
+    <section class="section theme-light">
+      <div class="wrap-wide">
+        <p class="eyebrow">ERVARINGEN</p>
+        <h2 class="h2">Wat klanten zeggen</h2>
+        ... reviews ...
+      </div>
+    </section>
+  */}
+
+  <CtaBlock
+    title="Kennismaken of een klus bespreken?"
+    text="Bel of app en leg uw vraag voor. U spreekt meteen de vakman zelf — geen tussenpersonen."
+  />
+</Base>
+
+<style>
+  .over { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: start; }
+  .over__portret { position: sticky; top: 6rem; }
+  .over__portret .img-placeholder { border-radius: var(--radius); }
+  .over__text .h2 { margin-top: .4rem; }
+
+  .over-zzp { padding-top: 0; }
+  .over-zzp__list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin-top: 1.5rem; }
+  .over-zzp__list li { display: grid; grid-template-columns: auto 1fr; gap: .85rem; align-items: start; line-height: 1.5; font-size: var(--step-1); }
+  .over-zzp__icon {
+    display: inline-grid; place-items: center;
+    width: 1.9rem; height: 1.9rem; margin-top: .1rem; flex: none;
+    border-radius: 8px; background: color-mix(in srgb, var(--blauw) 12%, transparent); color: var(--blauw-ink);
+  }
+
+  .over-waarden__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 1rem + 2.5vw, 3rem); margin-top: 2rem; }
+  .over-waarden__cols > div { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--blauw); }
+  .over-waarden__h { font-size: var(--step-2); color: var(--wit); margin-bottom: .6rem; }
+  .over-waarden__cols p { color: var(--tekst-licht); opacity: .88; }
+
+  @media (max-width: 820px) {
+    .over { grid-template-columns: 1fr; }
+    .over__portret { position: static; max-width: 360px; }
+    .over-zzp__list { grid-template-columns: 1fr; }
+    .over-waarden__cols { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+// Zelf-gehoste variabele fonts (font-display: swap zit in de fontsource-css).
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConduitLine from '../components/ConduitLine.astro';
+import StickyCallBar from '../components/StickyCallBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <BaseHead {...props} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Direct naar de inhoud</a>
+    <ConduitLine />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <StickyCallBar />
+  </body>
+</html>

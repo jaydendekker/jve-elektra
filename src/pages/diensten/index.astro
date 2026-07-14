@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { diensten } from '../../data/diensten';
+import { projectImages } from '../../data/images';
+import { site } from '../../data/site';
+
+const title = 'Diensten — Elektricien in IJmuiden e.o. | JVE Elektra';
+const description =
+  'De diensten van JVE Elektra in IJmuiden en omgeving: elektrische installaties, storing verhelpen, nieuwbouw & renovatie, groepenkast vervangen, verlichting en veiligheidscontroles.';
+---
+
+<Base title={title} description={description}>
+  <PageHero
+    eyebrow="DIENSTEN"
+    title="Zes vakgebieden, één vakman"
+    intro={`Van een acute storing tot een complete installatie voor nieuwbouw. Bekijk waar u JVE Elektra voor inschakelt in ${site.werkgebied} — met per dienst een duidelijk verhaal.`}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Diensten' }]}
+  />
+
+  <section class="section theme-light">
+    <div class="wrap-wide">
+      <div class="dgrid">
+        {diensten.map((d) => (
+          <a class="dcard" href={`/diensten/${d.slug}/`}>
+            <div class="dcard__media media ratio-3-2">
+              <Image
+                src={projectImages[d.photo]}
+                alt={`Werk van JVE Elektra: ${d.title.toLowerCase()}`}
+                widths={[400, 700]}
+                sizes="(max-width: 720px) 100vw, 40vw"
+                format="webp"
+                quality={72}
+                loading="lazy"
+              />
+              <span class="dcard__icon" aria-hidden="true"><Icon name={d.icon} size={22} /></span>
+            </div>
+            <div class="dcard__body">
+              <p class="eyebrow">{d.label}</p>
+              <h2 class="dcard__title">{d.title}</h2>
+              <p class="muted dcard__line">{d.oneLiner}</p>
+              <span class="link dcard__cta">Bekijk dienst <Icon name="arrow" size={18} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock />
+</Base>
+
+<style>
+  .dgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, .5rem + 2vw, 2rem);
+  }
+  .dcard {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s var(--ease), box-shadow .3s var(--ease), border-color .2s var(--ease);
+  }
+  .dcard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--blauw) 40%, var(--line));
+  }
+  .dcard__media { position: relative; }
+  .dcard__media img { transition: transform .6s var(--ease); }
+  .dcard:hover .dcard__media img { transform: scale(1.05); }
+  .dcard__icon {
+    position: absolute;
+    left: .9rem; bottom: .9rem;
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem; height: 2.6rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--navy-950) 72%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--blauw-glow);
+    border: 1px solid color-mix(in srgb, var(--blauw-glow) 30%, transparent);
+  }
+  .dcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+    flex: 1;
+  }
+  .dcard__title { font-size: var(--step-2); }
+  .dcard__line { flex: 1; }
+  .dcard__cta { margin-top: .3rem; }
+
+  @media (max-width: 900px) {
+    .dgrid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .dgrid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { q: string; a: string }[];
+  /** genereer FAQPage JSON-LD (standaard aan) */
+  schema?: boolean;
+}
+const { items, schema = true } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a },
+  })),
+};
+---
+
+<div class="faq">
+  {items.map((it) => (
+    <details class="faq__item">
+      <summary class="faq__q">
+        <span>{it.q}</span>
+        <span class="faq__icon" aria-hidden="true"><Icon name="plus" size={22} /></span>
+      </summary>
+      <div class="faq__a"><p>{it.a}</p></div>
+    </details>
+  ))}
+</div>
+
+{schema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+<style>
+  .faq { border-top: 1px solid var(--line); }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.15rem .25rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--heading);
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2rem; height: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--link);
+    transition: transform .3s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
+  }
+  .faq__item[open] .faq__icon { transform: rotate(45deg); background: var(--link); color: var(--card); border-color: transparent; }
+  .faq__q:hover .faq__icon { border-color: var(--link); }
+  .faq__a {
+    padding: 0 .25rem 1.25rem;
+    max-width: 68ch;
+    color: var(--fg);
+  }
+  .faq__a p { opacity: .9; }
+
+  /* Zachte open-animatie waar ondersteund; reduced-motion valt hier vanzelf buiten */
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item[open] .faq__a { animation: faq-in .3s var(--ease); }
+  }
+  @keyframes faq-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

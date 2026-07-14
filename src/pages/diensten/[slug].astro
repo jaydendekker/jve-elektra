@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { diensten } from '../../data/diensten';
+import { projectImages } from '../../data/images';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return diensten.map((d) => ({ params: { slug: d.slug }, props: { dienst: d } }));
+}
+
+const { dienst } = Astro.props;
+const anderen = diensten.filter((d) => d.slug !== dienst.slug);
+const path = `/diensten/${dienst.slug}/`;
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Diensten', item: site.url + '/diensten/' },
+    { '@type': 'ListItem', position: 3, name: dienst.title, item: site.url + path },
+  ],
+};
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: dienst.title,
+  serviceType: dienst.title,
+  provider: { '@id': `${site.url}/#jve-elektra` },
+  areaServed: site.plaatsen.map((name) => ({ '@type': 'City', name })),
+  description: dienst.metaDescription,
+};
+---
+
+<Base
+  title={dienst.metaTitle}
+  description={dienst.metaDescription}
+  path={path}
+  jsonLd={[breadcrumb, service]}
+>
+  <PageHero
+    eyebrow={dienst.label}
+    title={dienst.title}
+    intro={dienst.introHero}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Diensten', href: '/diensten/' }, { label: dienst.navTitle }]}
+  />
+
+  <!-- Wat we doen + foto -->
+  <section class="section theme-light">
+    <div class="wrap-wide doen">
+      <div class="doen__text">
+        <p class="eyebrow">WAT WE DOEN</p>
+        <h2 class="h2">Concreet werk, netjes uitgevoerd</h2>
+        <ul class="checklist" role="list">
+          {dienst.watWeDoen.map((item) => (
+            <li>
+              <span class="checklist__icon" aria-hidden="true"><Icon name="check" size={18} /></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure class="doen__media">
+        <div class="media ratio-4-3">
+          <Image
+            src={projectImages[dienst.photo]}
+            alt={`Werk van JVE Elektra: ${dienst.title.toLowerCase()} in ${site.werkgebiedKort}`}
+            widths={[500, 800, 1100]}
+            sizes="(max-width: 860px) 100vw, 45vw"
+            format="webp"
+            quality={74}
+            loading="lazy"
+          />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Wanneer schakelt u ons in -->
+  <section class="section theme-light wanneer">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <p class="eyebrow">WANNEER SCHAKELT U ONS IN</p>
+        <h2 class="h2">Herkent u dit?</h2>
+      </div>
+      <ul class="wanneer__grid" role="list">
+        {dienst.wanneer.map((w) => (
+          <li class="wanneer__item">
+            <span class="wanneer__icon" aria-hidden="true"><Icon name="bolt" size={18} /></span>
+            <span>{w}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Mini-FAQ -->
+  <section class="section theme-light">
+    <div class="wrap dienst-faq">
+      <div class="section-head">
+        <p class="eyebrow">VEELGESTELDE VRAGEN</p>
+        <h2 class="h2">Over {dienst.navTitle.toLowerCase()}</h2>
+      </div>
+      <Faq items={dienst.faq} />
+
+      <nav class="andere" aria-label="Andere diensten">
+        <p class="mono muted andere__label">ANDERE DIENSTEN</p>
+        <ul role="list">
+          {anderen.map((d) => (
+            <li><a href={`/diensten/${d.slug}/`} class="andere__pill">{d.navTitle}<Icon name="arrow" size={15} /></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <CtaBlock
+    eyebrow="AAN DE SLAG"
+    title={`${dienst.navTitle} nodig in ${site.werkgebiedKort}?`}
+    text="Bel of app voor een afspraak of een vrijblijvende offerte. U krijgt snel reactie — bij spoed staan wij dag en nacht voor u klaar."
+  />
+</Base>
+
+<style>
+  .doen { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); align-items: start; }
+  .doen__text .h2 { margin-top: .4rem; }
+  .checklist { display: grid; gap: .9rem; margin-top: 1.5rem; }
+  .checklist li { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; line-height: 1.5; }
+  .checklist__icon {
+    display: inline-grid; place-items: center;
+    width: 1.75rem; height: 1.75rem; margin-top: .05rem;
+    border-radius: 8px; flex: none;
+    background: color-mix(in srgb, var(--blauw) 12%, transparent);
+    color: var(--blauw-ink);
+  }
+  .doen__media { position: sticky; top: 6rem; }
+
+  .wanneer { padding-top: 0; }
+  .wanneer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .wanneer__item {
+    display: grid; grid-template-columns: auto 1fr; gap: .85rem; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.25rem; line-height: 1.5;
+  }
+  .wanneer__icon { color: var(--blauw); margin-top: .1rem; }
+
+  .dienst-faq .section-head { margin-bottom: 1.25rem; }
+  .andere { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .andere__label { font-size: var(--step--1); letter-spacing: .14em; margin-bottom: .9rem; }
+  .andere ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .andere__pill {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .5rem .9rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+    font-size: var(--step--1); color: var(--fg);
+    transition: border-color .2s var(--ease), color .2s var(--ease);
+  }
+  .andere__pill svg { color: var(--grijs); transition: transform .2s var(--ease); }
+  .andere__pill:hover { border-color: var(--blauw); color: var(--blauw-ink); }
+  .andere__pill:hover svg { color: var(--blauw-ink); transform: translateX(2px); }
+
+  @media (max-width: 860px) {
+    .doen { grid-template-columns: 1fr; }
+    .doen__media { position: static; }
+    .wanneer__grid { grid-template-columns: 1fr; }
+  }
+</style>

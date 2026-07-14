@@ -1,0 +1,189 @@
+---
+// Signatuur: het leidingwerk-lijnmotief. Eén dunne 'kabelgoot' die met
+// afgeronde 90°-bochten langs de secties naar beneden loopt en bij de
+// contactsectie eindigt in een bliksem-eindpunt. Bij load 'trekt' de lijn
+// zichzelf in; daarna loopt er periodiek (niet continu) een blauwe puls
+// doorheen — stroom door de leiding.
+// Volledig pixel-1:1 (geen vervorming), herberekend bij resize.
+// Respecteert prefers-reduced-motion volledig.
+---
+
+<div class="conduit" aria-hidden="true" data-conduit>
+  <svg class="conduit__svg" width="0" height="0" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="conduit__track" data-track></path>
+    <path class="conduit__pulse" data-pulse></path>
+    <g class="conduit__end" data-end>
+      <circle r="4.5" class="conduit__end-dot"></circle>
+      <path class="conduit__end-bolt" d="M1.5 -7 L-3 0 L0.5 0 L-2 6 L4.5 -1.5 L1 -1.5 L3.5 -7 Z"></path>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .conduit {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .conduit__svg { position: absolute; top: 0; left: 0; }
+  .conduit__track {
+    stroke: color-mix(in srgb, var(--blauw) 42%, transparent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .55;
+  }
+  .conduit__pulse {
+    stroke: var(--blauw-glow);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px var(--blauw-glow)) drop-shadow(0 0 12px color-mix(in srgb, var(--blauw-glow) 60%, transparent));
+    opacity: 0;
+  }
+  .conduit__end-dot { fill: var(--blauw); }
+  .conduit__end-bolt { fill: var(--blauw-glow); }
+  .conduit__end {
+    opacity: 0;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blauw-glow) 70%, transparent));
+  }
+  .conduit.is-ready .conduit__end { opacity: 1; transition: opacity .5s ease 0.5s; }
+
+  @media (max-width: 759px) {
+    .conduit__track { opacity: .4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conduit__end { transition: none !important; }
+  }
+</style>
+
+<script>
+  type Pt = { x: number; y: number };
+
+  function roundedPath(pts: Pt[], r: number): string {
+    if (pts.length < 2) return '';
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+      const len1 = Math.hypot(p0.x - p1.x, p0.y - p1.y) || 1;
+      const len2 = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const d1 = Math.min(r, len1 / 2);
+      const d2 = Math.min(r, len2 / 2);
+      const a = { x: p1.x + ((p0.x - p1.x) / len1) * d1, y: p1.y + ((p0.y - p1.y) / len1) * d1 };
+      const b = { x: p1.x + ((p2.x - p1.x) / len2) * d2, y: p1.y + ((p2.y - p1.y) / len2) * d2 };
+      d += ` L ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+    return d;
+  }
+
+  function buildPoints(w: number, h: number): Pt[] {
+    if (w < 760) {
+      const x = 16;
+      return [{ x, y: 88 }, { x, y: h - 110 }];
+    }
+    const xA = Math.max(24, Math.min((w - 1200) / 2 - 24, 96));
+    const xB = xA + 48;
+    return [
+      { x: xA, y: 96 },
+      { x: xA, y: Math.round(h * 0.29) },
+      { x: xB, y: Math.round(h * 0.29) },
+      { x: xB, y: Math.round(h * 0.63) },
+      { x: xA, y: Math.round(h * 0.63) },
+      { x: xA, y: h - 128 },
+    ];
+  }
+
+  function initConduit() {
+    const root = document.querySelector<HTMLElement>('[data-conduit]');
+    if (!root) return;
+    const svg = root.querySelector<SVGSVGElement>('.conduit__svg')!;
+    const track = root.querySelector<SVGPathElement>('[data-track]')!;
+    const pulse = root.querySelector<SVGPathElement>('[data-pulse]')!;
+    const end = root.querySelector<SVGGElement>('[data-end]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let length = 0;
+    let seg = 150;
+    let drawn = false;
+    let pulseAnim: Animation | null = null;
+    let timer = 0;
+
+    function geometry() {
+      const w = document.documentElement.clientWidth;
+      const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const d = roundedPath(buildPoints(w, h), 18);
+      track.setAttribute('d', d);
+      pulse.setAttribute('d', d);
+      svg.setAttribute('width', String(w));
+      svg.setAttribute('height', String(h));
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      length = track.getTotalLength();
+      seg = w < 760 ? 90 : 150;
+      const p = track.getPointAtLength(length);
+      end.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      root.classList.add('is-ready');
+
+      if (reduce.matches) {
+        track.style.strokeDasharray = 'none';
+        track.style.strokeDashoffset = '0';
+        return;
+      }
+      track.style.strokeDasharray = `${length}`;
+      if (!drawn) {
+        track.style.strokeDashoffset = `${length}`;
+        track.animate(
+          [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
+          { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards', delay: 120 },
+        );
+        drawn = true;
+      } else {
+        track.style.strokeDashoffset = '0';
+      }
+    }
+
+    // Eén korte puls die door de leiding reist en daarna stopt (geen continue animatie).
+    function firePulse() {
+      if (reduce.matches || document.hidden || !length) return;
+      pulse.style.strokeDasharray = `${seg} ${length + seg}`;
+      pulse.style.opacity = '1';
+      pulseAnim?.cancel();
+      pulseAnim = pulse.animate(
+        [{ strokeDashoffset: length + seg }, { strokeDashoffset: -seg }],
+        { duration: 1600, easing: 'cubic-bezier(.45,0,.1,1)' },
+      );
+      pulseAnim.onfinish = () => { pulse.style.opacity = '0'; };
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce.matches) return;
+      timer = window.setTimeout(() => { firePulse(); schedule(); }, 6500);
+    }
+
+    let raf = 0;
+    function onResize() {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(geometry);
+    }
+
+    geometry();
+    schedule();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', () => setTimeout(geometry, 60));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearTimeout(timer);
+      else schedule();
+    });
+    reduce.addEventListener?.('change', () => { geometry(); schedule(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initConduit, { once: true });
+  } else {
+    initConduit();
+  }
+</script>

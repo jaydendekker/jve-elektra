@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  /** broodkruimel-links, laatste is de huidige pagina */
+  crumbs?: { label: string; href?: string }[];
+}
+const { eyebrow, title, intro, crumbs } = Astro.props;
+---
+
+<section class="section theme-dark page-hero" data-conduit-node>
+  <div class="wrap page-hero__inner">
+    {crumbs && (
+      <nav class="page-hero__crumbs mono" aria-label="Broodkruimel">
+        {crumbs.map((c, i) => (
+          <>
+            {i > 0 && <span class="page-hero__sep" aria-hidden="true"><Icon name="arrow" size={13} /></span>}
+            {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="page-hero__title">{title}</h1>
+    {intro && <p class="lead page-hero__intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-top: clamp(3rem, 2rem + 5vw, 5.5rem);
+    padding-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(45,125,246,.12) 0%, transparent 55%),
+      var(--navy-950);
+  }
+  .page-hero__crumbs {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: var(--step--1);
+    color: var(--grijs);
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .page-hero__crumbs a { color: var(--grijs); transition: color .2s var(--ease); }
+  .page-hero__crumbs a:hover { color: var(--blauw-glow); }
+  .page-hero__sep { display: inline-flex; color: var(--navy-700); }
+  .page-hero__sep svg { color: var(--grijs); opacity: .6; }
+  .page-hero__title { font-size: var(--step-4); color: var(--wit); max-width: 18ch; margin-top: .6rem; }
+  .page-hero__intro { margin-top: 1.25rem; max-width: 58ch; color: var(--tekst-licht); }
+</style>

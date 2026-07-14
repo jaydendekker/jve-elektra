@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { diensten } from '../data/diensten';
+
+const jaar = new Date().getFullYear();
+---
+
+<footer class="site-footer theme-dark" data-conduit-node>
+  <div class="wrap-wide site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="/" aria-label={`${site.naam} — naar de homepagina`}>
+        <Logo />
+      </a>
+      <p class="site-footer__slogan mono">{site.slogan}</p>
+      <p class="muted site-footer__values">{site.kernwaarden.join(' · ')}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Diensten">
+      <h2 class="site-footer__head">Diensten</h2>
+      <ul role="list">
+        {diensten.map((d) => (
+          <li><a href={`/diensten/${d.slug}/`}>{d.navTitle}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Meer">
+      <h2 class="site-footer__head">Meer</h2>
+      <ul role="list">
+        <li><a href="/projecten/">Projecten</a></li>
+        <li><a href="/over/">Over JVE Elektra</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacyverklaring</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col site-footer__contact">
+      <h2 class="site-footer__head">Contact</h2>
+      <ul role="list">
+        <li>
+          <a href={site.telefoonHref} class="site-footer__contact-link">
+            <Icon name="phone" size={18} /> {site.telefoonDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={site.whatsappHref} target="_blank" rel="noopener" class="site-footer__contact-link">
+            <Icon name="whatsapp" size={18} /> WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href={site.emailHref} class="site-footer__contact-link">
+            <Icon name="mail" size={18} /> {site.email}
+          </a>
+        </li>
+        <li class="site-footer__area">
+          <Icon name="pin" size={18} /> <span>Werkgebied: {site.werkgebied}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap-wide site-footer__bar">
+    <p class="muted">© {jaar} {site.naam} · KvK {site.kvk}</p>
+    <p class="muted">{site.slogan}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: var(--tekst-licht);
+    padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+    padding-bottom: 2rem;
+    position: relative;
+    border-top: 1px solid var(--navy-800);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 3.5rem);
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  }
+  .site-footer__logo { display: inline-flex; height: 44px; color: var(--wit); margin-bottom: 1rem; }
+  .site-footer__slogan { color: var(--blauw-glow); font-size: var(--step--1); letter-spacing: .06em; }
+  .site-footer__values { margin-top: .5rem; font-size: var(--step--1); letter-spacing: .04em; }
+
+  .site-footer__head {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--grijs);
+    margin-bottom: 1rem;
+  }
+  .site-footer__col ul { display: grid; gap: .6rem; }
+  .site-footer__col a {
+    color: color-mix(in srgb, var(--tekst-licht) 85%, transparent);
+    transition: color .2s var(--ease);
+  }
+  .site-footer__col a:hover { color: var(--blauw-glow); }
+  .site-footer__contact-link { display: inline-flex; align-items: center; gap: .6rem; }
+  .site-footer__contact-link svg { color: var(--blauw-glow); flex: none; }
+  .site-footer__area { display: flex; align-items: center; gap: .6rem; color: var(--grijs); }
+  .site-footer__area svg { color: var(--blauw-glow); flex: none; }
+
+  .site-footer__bar {
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--navy-800);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 860px) {
+    .site-footer__grid { grid-template-columns: 1fr 1fr; }
+    .site-footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .site-footer__grid { grid-template-columns: 1fr; }
+    .site-footer__bar { flex-direction: column; gap: .3rem; }
+  }
+</style>

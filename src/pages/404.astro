@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Kortsluiting — pagina niet gevonden | JVE Elektra"
+  description="Deze pagina bestaat niet of is verplaatst."
+  noindex={true}
+>
+  <section class="section theme-dark notfound">
+    <div class="wrap notfound__inner">
+      <span class="notfound__bolt" aria-hidden="true"><Icon name="bolt" size={64} /></span>
+      <p class="eyebrow eyebrow--plain">FOUT 404</p>
+      <h1 class="notfound__title">Kortsluiting.</h1>
+      <p class="lead notfound__sub">
+        Deze pagina bestaat niet of is verplaatst. Geen zorgen — de rest van de installatie werkt
+        prima. Ga terug naar de startpagina of bel ons direct.
+      </p>
+      <div class="notfound__actions cluster">
+        <a class="btn btn--primary btn--lg" href="/">Naar de homepagina</a>
+        <a class="btn btn--ghost btn--lg" href={site.telefoonHref}>
+          <Icon name="phone" size={18} /> Bel {site.telefoonDisplay}
+        </a>
+      </div>
+      <nav class="notfound__links" aria-label="Populaire pagina's">
+        <a href="/diensten/">Diensten</a>
+        <a href="/projecten/">Projecten</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound { min-height: 70svh; display: grid; align-items: center; }
+  .notfound__inner { max-width: 60ch; }
+  .notfound__bolt { display: inline-flex; color: var(--blauw-glow); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--blauw-glow) 55%, transparent)); margin-bottom: 1rem; }
+  .notfound__title { font-size: var(--step-5); color: var(--wit); letter-spacing: -0.03em; line-height: .95; margin-top: .3rem; }
+  .notfound__sub { margin-top: 1.25rem; color: var(--tekst-licht); }
+  .notfound__actions { margin-top: 2rem; }
+  .notfound__links { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .notfound__links a { color: var(--blauw-glow); font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .04em; }
+  .notfound__links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+</style>

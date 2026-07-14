@@ -1,0 +1,205 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/diensten/', label: 'Diensten' },
+  { href: '/projecten/', label: 'Projecten' },
+  { href: '/over/', label: 'Over' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap-wide">
+    <a class="site-header__logo" href="/" aria-label={`${site.naam} — naar de homepagina`}>
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['site-nav__link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary site-header__call" href={site.telefoonHref}>
+      <Icon name="phone" size={18} />
+      <span>Bel {site.telefoonDisplay}</span>
+    </a>
+
+    <button
+      class="site-header__toggle"
+      type="button"
+      aria-label="Menu openen"
+      aria-expanded="false"
+      aria-controls="mobiel-menu"
+      data-menu-toggle
+    >
+      <Icon name="menu" size={26} />
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobiel-menu" hidden data-menu>
+    <nav aria-label="Mobiel menu">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['mobile-menu__link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span>{item.label}</span>
+              <Icon name="arrow" size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--lg btn--block" href={site.telefoonHref}>
+      <Icon name="phone" size={18} /> Bel {site.telefoonDisplay}
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    color: var(--tekst-licht);
+    transition: background-color .3s var(--ease), backdrop-filter .3s var(--ease), border-color .3s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--navy-950) 82%, transparent);
+    backdrop-filter: blur(12px) saturate(1.1);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    border-bottom-color: var(--navy-700);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(.8rem, .6rem + .6vw, 1.15rem);
+    transition: padding-block .3s var(--ease);
+  }
+  .site-header.is-scrolled .site-header__inner { padding-block: .7rem; }
+
+  .site-header__logo {
+    display: inline-flex;
+    height: clamp(38px, 3.2vw, 46px);
+    color: var(--wit);
+    flex: none;
+  }
+  .site-header.is-scrolled .site-header__logo { height: 38px; }
+
+  .site-nav { margin-left: auto; }
+  .site-nav ul { display: flex; gap: clamp(.4rem, 1.4vw, 1.4rem); align-items: center; }
+  .site-nav__link {
+    display: inline-block;
+    padding: .4em .2em;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--tekst-licht) 82%, transparent);
+    position: relative;
+    transition: color .2s var(--ease);
+  }
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: .2em; right: .2em; bottom: .05em;
+    height: 1.5px;
+    background: var(--blauw-glow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease);
+  }
+  .site-nav__link:hover, .site-nav__link:focus-visible { color: var(--wit); }
+  .site-nav__link:hover::after, .site-nav__link.is-active::after { transform: scaleX(1); }
+  .site-nav__link.is-active { color: var(--wit); }
+
+  .site-header__call { flex: none; font-size: var(--step--1); padding: .7em 1.05em; }
+  .site-header__toggle { display: none; color: var(--wit); padding: .3rem; margin-left: auto; }
+
+  .mobile-menu {
+    padding: 1rem var(--gutter) 1.5rem;
+    background: var(--navy-950);
+    border-top: 1px solid var(--navy-700);
+    border-bottom: 1px solid var(--navy-700);
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu ul { display: grid; gap: .25rem; margin-bottom: 1rem; }
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem .5rem;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--tekst-licht);
+    border-bottom: 1px solid var(--navy-800);
+  }
+  .mobile-menu__link svg { color: var(--grijs); transition: transform .2s var(--ease), color .2s var(--ease); }
+  .mobile-menu__link:hover svg, .mobile-menu__link.is-active svg { color: var(--blauw-glow); transform: translateX(3px); }
+  .mobile-menu__link.is-active { color: var(--wit); }
+
+  @media (max-width: 900px) {
+    .site-nav, .site-header__call { display: none; }
+    .site-header__toggle { display: inline-flex; }
+  }
+  @media (min-width: 901px) {
+    .mobile-menu { display: none; }
+  }
+</style>
+
+<script>
+  function initHeader() {
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    if (!header) return;
+
+    // Slanke sticky bar bij scroll
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobiel menu
+    if (toggle && menu) {
+      const setOpen = (open: boolean) => {
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      };
+      toggle.addEventListener('click', () => setOpen(menu.hidden));
+      menu.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) setOpen(false);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader, { once: true });
+  } else {
+    initHeader();
+  }
+</script>
